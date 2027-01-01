@@ -1,0 +1,7 @@
+{
+  "swtdCard": 1,
+  "plugin": "MUTPROBE",
+  "shelf": "FX",
+  "kind": "effect",
+  "tile": { "code": "MUT", "name": "MUTPROBE", "body": "#10161b", "accent": "#ff3fb4" }
+}
