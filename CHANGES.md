@@ -1,6 +1,8 @@
 # Changes
 
 ## Unreleased
+
+## 1.1
 - Less memory: on Windows the pictures of the window lie in main memory once, and several of the same effect in a project share them <!-- no-announce -->
 
 ## 1.0
