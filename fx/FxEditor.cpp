@@ -64,7 +64,7 @@ float pixelScale(juce::Graphics &g) { return juce::jlimit(0.25f, 4.0f, g.getInte
 juce::Image res(const char *name)
 {
     int n = 0;
-    if (auto *d = BinaryData::getNamedResource(name, n)) return juce::ImageFileFormat::loadFrom(d, (size_t)n);
+    if (auto *d = BinaryData::getNamedResource(name, n)) return swtd::soft(juce::ImageFileFormat::loadFrom(d, (size_t)n));   /* (soft: on Windows a loaded picture would lie with the graphics card too) */
     return {};
 }
 juce::Typeface::Ptr face(const char *name)
@@ -495,7 +495,9 @@ void FxEditor::Look::drawCornerResizer(juce::Graphics &g, int w, int h, bool ove
 /* =============================================================================== the editor === */
 static std::shared_ptr<FxPictures> pictures(FxProcessor &p)
 {
-    if (!p.uiKeep) p.uiKeep = std::make_shared<FxPictures>();
+    /* one set for all of this plugin in a project, gone with the last of them (only the way to it is static, no picture) */
+    static std::weak_ptr<FxPictures> all;
+    if (!p.uiKeep) { auto s = all.lock(); if (!s) all = s = std::make_shared<FxPictures>(); p.uiKeep = s; }
     return std::static_pointer_cast<FxPictures>(p.uiKeep);
 }
 FxEditor::FxEditor(FxProcessor &p)
